@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>مباريات الدوري الإنجليزي</title>
+</head>
+<body>
+  <h2>مباريات الدوري الإنجليزي</h2>
+  <ul id="matches"></ul>
+
+  <script>
+    fetch("https://api.football-data.org/v4/competitions/PL/matches", {
+      headers: { "X-Auth-Token": "98c210f073ee417c80acf913267de581" }
+    })
+    .then(response => response.json())
+    .then(data => {
+      const list = document.getElementById("matches");
+      data.matches.forEach(match => {
+        const li = document.createElement("li");
+        li.textContent = match.homeTeam.name + " vs " + match.awayTeam.name +
+                         " | " + (match.score.fullTime.home ?? "-") + 
+                         " - " + (match.score.fullTime.away ?? "-");
+        list.appendChild(li);
+      });
+    });
+  </script>
+</body>
+</html>
